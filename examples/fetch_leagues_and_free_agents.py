@@ -53,7 +53,7 @@ def main():
             free_agents = api.get_free_agents(
                 league_key=league.league_key,
                 count=300,
-                sort="OR"  # Sort by overall rank
+                sort="OR",  # Sort by overall rank
             )
 
             if not free_agents:
@@ -64,7 +64,9 @@ def main():
             print(f"Found {len(free_agents)} free agents\n")
 
             # Display free agents in a table format
-            print(f"{'#':<5} {'Name':<25} {'Pos':<15} {'Team':<6} {'Bye':<4} {'Status':<10}")
+            print(
+                f"{'#':<5} {'Name':<25} {'Pos':<15} {'Team':<6} {'Bye':<4} {'Status':<10}"
+            )
             print("-" * 80)
 
             for i, player in enumerate(free_agents, 1):
@@ -80,7 +82,9 @@ def main():
                 if len(positions) > 14:
                     positions = positions[:11] + "..."
 
-                print(f"{i:<5} {name:<25} {positions:<15} {team:<6} {bye:<4} {status:<10}")
+                print(
+                    f"{i:<5} {name:<25} {positions:<15} {team:<6} {bye:<4} {status:<10}"
+                )
 
             print()
 

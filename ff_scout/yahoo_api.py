@@ -82,12 +82,30 @@ class YahooFantasyAPI:
         leagues = []
         for league_tag in soup.find_all("league"):
             league_data = {
-                "league_key": league_tag.find("league_key").text if league_tag.find("league_key") else None,
-                "league_id": league_tag.find("league_id").text if league_tag.find("league_id") else None,
-                "name": league_tag.find("name").text if league_tag.find("name") else None,
+                "league_key": (
+                    league_tag.find("league_key").text
+                    if league_tag.find("league_key")
+                    else None
+                ),
+                "league_id": (
+                    league_tag.find("league_id").text
+                    if league_tag.find("league_id")
+                    else None
+                ),
+                "name": (
+                    league_tag.find("name").text if league_tag.find("name") else None
+                ),
                 "url": league_tag.find("url").text if league_tag.find("url") else None,
-                "num_teams": league_tag.find("num_teams").text if league_tag.find("num_teams") else None,
-                "season": league_tag.find("season").text if league_tag.find("season") else None,
+                "num_teams": (
+                    league_tag.find("num_teams").text
+                    if league_tag.find("num_teams")
+                    else None
+                ),
+                "season": (
+                    league_tag.find("season").text
+                    if league_tag.find("season")
+                    else None
+                ),
             }
 
             # Get game code from parent game tag
@@ -104,7 +122,7 @@ class YahooFantasyAPI:
         league_key: str,
         count: int = 300,
         position: Optional[str] = None,
-        sort: str = "OR"
+        sort: str = "OR",
     ) -> list[Player]:
         """Get free agents in a league.
 
@@ -129,15 +147,29 @@ class YahooFantasyAPI:
         for player_tag in soup.find_all("player"):
             # Extract name components
             name_tag = player_tag.find("name")
-            full_name = name_tag.find("full").text if name_tag and name_tag.find("full") else None
-            first_name = name_tag.find("first").text if name_tag and name_tag.find("first") else None
-            last_name = name_tag.find("last").text if name_tag and name_tag.find("last") else None
+            full_name = (
+                name_tag.find("full").text
+                if name_tag and name_tag.find("full")
+                else None
+            )
+            first_name = (
+                name_tag.find("first").text
+                if name_tag and name_tag.find("first")
+                else None
+            )
+            last_name = (
+                name_tag.find("last").text
+                if name_tag and name_tag.find("last")
+                else None
+            )
 
             # Extract eligible positions
             positions = []
             eligible_positions = player_tag.find("eligible_positions")
             if eligible_positions:
-                positions = [pos.text for pos in eligible_positions.find_all("position")]
+                positions = [
+                    pos.text for pos in eligible_positions.find_all("position")
+                ]
 
             # Extract bye week
             bye_weeks = player_tag.find("bye_weeks")
@@ -146,15 +178,31 @@ class YahooFantasyAPI:
                 bye_week = bye_weeks.find("week").text
 
             player_data = {
-                "player_key": player_tag.find("player_key").text if player_tag.find("player_key") else None,
-                "player_id": player_tag.find("player_id").text if player_tag.find("player_id") else None,
+                "player_key": (
+                    player_tag.find("player_key").text
+                    if player_tag.find("player_key")
+                    else None
+                ),
+                "player_id": (
+                    player_tag.find("player_id").text
+                    if player_tag.find("player_id")
+                    else None
+                ),
                 "name": full_name,
                 "first_name": first_name,
                 "last_name": last_name,
                 "positions": positions,
-                "team": player_tag.find("editorial_team_abbr").text if player_tag.find("editorial_team_abbr") else None,
+                "team": (
+                    player_tag.find("editorial_team_abbr").text
+                    if player_tag.find("editorial_team_abbr")
+                    else None
+                ),
                 "bye_week": bye_week,
-                "status": player_tag.find("status").text if player_tag.find("status") else None,
+                "status": (
+                    player_tag.find("status").text
+                    if player_tag.find("status")
+                    else None
+                ),
             }
 
             players.append(Player(**player_data))

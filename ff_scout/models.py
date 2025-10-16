@@ -27,6 +27,7 @@ class League(BaseModel):
 
     class Config:
         """Pydantic config."""
+
         str_strip_whitespace = True
 
 
@@ -55,4 +56,5 @@ class Player(BaseModel):
 
     class Config:
         """Pydantic config."""
+
         str_strip_whitespace = True
