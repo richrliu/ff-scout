@@ -16,7 +16,7 @@ def main():
     # Fetch user's NFL leagues
     print("Fetching your NFL leagues...")
     try:
-        leagues = api.get_user_leagues(game_key="nfl")
+        leagues = api.get_user_leagues()
     except ValueError as e:
         print(f"Error: {e}")
         print("Please run 'python examples/get_token.py' first to authenticate.")

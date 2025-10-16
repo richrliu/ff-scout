@@ -67,16 +67,14 @@ class YahooFantasyAPI:
 
         return BeautifulSoup(response.content, "lxml-xml")
 
-    def get_user_leagues(self, game_key: str = "nfl") -> list[League]:
-        """Get all leagues for the authenticated user.
-
-        Args:
-            game_key: Game type (nfl, mlb, nba, nhl)
+    def get_user_leagues(self) -> list[League]:
+        """Get all NFL leagues for the authenticated user.
 
         Returns:
             List of League models
         """
-        endpoint = f"/users;use_login=1/games;game_keys={game_key}/leagues"
+        # Only support NFL leagues
+        endpoint = f"/users;use_login=1/games;game_keys=nfl/leagues"
         soup = self._make_request(endpoint)
 
         leagues = []
