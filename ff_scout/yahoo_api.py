@@ -5,6 +5,7 @@ from bs4 import BeautifulSoup
 import requests
 
 from ff_scout.yahoo_auth import YahooOAuth
+from ff_scout.models import League, Player
 
 
 BASE_URL = "https://fantasysports.yahooapis.com/fantasy/v2"
@@ -66,21 +67,14 @@ class YahooFantasyAPI:
 
         return BeautifulSoup(response.content, "lxml-xml")
 
-    def get_user_leagues(self, game_key: str = "nfl") -> list[dict]:
+    def get_user_leagues(self, game_key: str = "nfl") -> list[League]:
         """Get all leagues for the authenticated user.
 
         Args:
             game_key: Game type (nfl, mlb, nba, nhl)
 
         Returns:
-            List of league dictionaries with keys:
-                - league_key: Unique league identifier
-                - league_id: League ID
-                - name: League name
-                - url: League URL
-                - num_teams: Number of teams
-                - season: Season year
-                - game_code: Game code (nfl, etc.)
+            List of League models
         """
         endpoint = f"/users;use_login=1/games;game_keys={game_key}/leagues"
         soup = self._make_request(endpoint)
@@ -101,7 +95,7 @@ class YahooFantasyAPI:
             if game_tag and game_tag.find("code"):
                 league_data["game_code"] = game_tag.find("code").text
 
-            leagues.append(league_data)
+            leagues.append(League(**league_data))
 
         return leagues
 
@@ -111,7 +105,7 @@ class YahooFantasyAPI:
         count: int = 300,
         position: Optional[str] = None,
         sort: str = "OR"
-    ) -> list[dict]:
+    ) -> list[Player]:
         """Get free agents in a league.
 
         Args:
@@ -121,16 +115,7 @@ class YahooFantasyAPI:
             sort: Sort option - OR (overall rank), AR (actual rank), PTS (points)
 
         Returns:
-            List of player dictionaries with keys:
-                - player_key: Unique player identifier
-                - player_id: Player ID
-                - name: Player full name
-                - first_name: Player first name
-                - last_name: Player last name
-                - positions: List of eligible positions
-                - team: NFL team abbreviation
-                - bye_week: Bye week number
-                - status: Player status (e.g., Healthy, Injured)
+            List of Player models
         """
         # Build endpoint with filters
         filters = [f"status=FA", f"sort={sort}", f"count={count}"]
@@ -172,6 +157,6 @@ class YahooFantasyAPI:
                 "status": player_tag.find("status").text if player_tag.find("status") else None,
             }
 
-            players.append(player_data)
+            players.append(Player(**player_data))
 
         return players

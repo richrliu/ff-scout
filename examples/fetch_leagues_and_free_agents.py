@@ -33,25 +33,25 @@ def main():
 
     # Display each league
     for i, league in enumerate(leagues, 1):
-        print(f"{i}. {league['name']}")
-        print(f"   League ID: {league['league_id']}")
-        print(f"   League Key: {league['league_key']}")
-        print(f"   Season: {league['season']}")
-        print(f"   Teams: {league['num_teams']}")
-        print(f"   URL: {league['url']}")
+        print(f"{i}. {league.name}")
+        print(f"   League ID: {league.league_id}")
+        print(f"   League Key: {league.league_key}")
+        print(f"   Season: {league.season}")
+        print(f"   Teams: {league.num_teams}")
+        print(f"   URL: {league.url}")
         print()
 
     # Fetch free agents for each league
     for league in leagues:
         print("=" * 80)
-        print(f"TOP 300 FREE AGENTS - {league['name']}")
+        print(f"TOP 300 FREE AGENTS - {league.name}")
         print("=" * 80)
         print()
 
         try:
-            print(f"Fetching free agents for {league['name']}...")
+            print(f"Fetching free agents for {league.name}...")
             free_agents = api.get_free_agents(
-                league_key=league['league_key'],
+                league_key=league.league_key,
                 count=300,
                 sort="OR"  # Sort by overall rank
             )
@@ -68,11 +68,11 @@ def main():
             print("-" * 80)
 
             for i, player in enumerate(free_agents, 1):
-                positions = ", ".join(player['positions']) if player['positions'] else "N/A"
-                team = player['team'] or "N/A"
-                bye = player['bye_week'] or "N/A"
-                status = player['status'] or "N/A"
-                name = player['name'] or "Unknown"
+                positions = ", ".join(player.positions) if player.positions else "N/A"
+                team = player.team or "N/A"
+                bye = str(player.bye_week) if player.bye_week else "N/A"
+                status = player.status or "N/A"
+                name = player.name or "Unknown"
 
                 # Truncate long names
                 if len(name) > 24:
