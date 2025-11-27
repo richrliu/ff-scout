@@ -1,9 +1,9 @@
 """Example script to obtain Yahoo Fantasy Sports OAuth token."""
 
-from ff_scout.yahoo_auth import YahooOAuth
+from ff_scout.yahoo_auth import YahooOAuth, TOKEN_FILE
 
 
-def main():
+def main() -> None:
     """Run the OAuth flow to get an access token."""
     # Initialize OAuth handler
     oauth = YahooOAuth()
@@ -33,7 +33,7 @@ def main():
         print(f"Access token: {token['access_token'][:20]}...")
         print(f"Refresh token: {token['refresh_token'][:20]}...")
         print(f"Expires in: {token.get('expires_in', 'unknown')} seconds")
-        print(f"\nToken saved to: {oauth.TOKEN_FILE}")
+        print(f"\nToken saved to: {TOKEN_FILE}")
     except Exception as e:
         print(f"Error obtaining token: {e}")
 

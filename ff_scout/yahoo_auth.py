@@ -3,7 +3,7 @@
 import json
 import os
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional, cast
 
 from dotenv import load_dotenv
 from requests_oauthlib import OAuth2Session
@@ -124,7 +124,7 @@ class YahooOAuth:
             json.dump(token, f, indent=2)
         os.chmod(token_file, 0o600)  # Restrict permissions
 
-    def load_token(self, token_file: Path = TOKEN_FILE) -> Optional[dict]:
+    def load_token(self, token_file: Path = TOKEN_FILE) -> Optional[dict[Any, Any]]:
         """Load token from file.
 
         Args:
@@ -137,7 +137,7 @@ class YahooOAuth:
             return None
 
         with open(token_file) as f:
-            return json.load(f)
+            return cast(dict[Any, Any], json.load(f))
 
     def get_valid_token(self) -> Optional[dict]:
         """Get a valid access token, refreshing if necessary.

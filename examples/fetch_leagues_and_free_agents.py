@@ -3,7 +3,7 @@
 from ff_scout.yahoo_api import YahooFantasyAPI
 
 
-def main():
+def main() -> None:
     """Fetch and display NFL leagues and free agents."""
     # Initialize API client
     api = YahooFantasyAPI()

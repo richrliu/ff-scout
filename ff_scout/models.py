@@ -17,7 +17,7 @@ class League(BaseModel):
 
     @field_validator("num_teams", mode="before")
     @classmethod
-    def convert_num_teams(cls, v):
+    def convert_num_teams(cls, v: int | str | None) -> int:
         """Convert num_teams from string to int."""
         if v is None:
             return 0
@@ -46,7 +46,7 @@ class Player(BaseModel):
 
     @field_validator("bye_week", mode="before")
     @classmethod
-    def convert_bye_week(cls, v):
+    def convert_bye_week(cls, v: int | str | None) -> int | None:
         """Convert bye_week from string to int."""
         if v is None:
             return None

@@ -1,6 +1,6 @@
 """Yahoo Fantasy Sports API client."""
 
-from typing import Optional
+from typing import Any, Optional, cast
 from bs4 import BeautifulSoup
 import requests
 
@@ -21,7 +21,7 @@ class YahooFantasyAPI:
             oauth: YahooOAuth instance (creates new one if not provided)
         """
         self.oauth = oauth or YahooOAuth()
-        self.token = None
+        self.token: dict[str, Any] | None = None
 
     def _ensure_token(self) -> str:
         """Ensure we have a valid access token.
@@ -40,7 +40,7 @@ class YahooFantasyAPI:
                 "No valid token available. Please run examples/get_token.py first."
             )
 
-        return self.token["access_token"]
+        return cast(str, self.token["access_token"])
 
     def _make_request(self, endpoint: str) -> BeautifulSoup:
         """Make authenticated request to Yahoo Fantasy API.
@@ -79,30 +79,30 @@ class YahooFantasyAPI:
 
         leagues = []
         for league_tag in soup.find_all("league"):
-            league_data = {
+            league_data: dict[str, Any] = {
                 "league_key": (
                     league_tag.find("league_key").text
                     if league_tag.find("league_key")
-                    else None
+                    else ""
                 ),
                 "league_id": (
                     league_tag.find("league_id").text
                     if league_tag.find("league_id")
-                    else None
+                    else ""
                 ),
                 "name": (
-                    league_tag.find("name").text if league_tag.find("name") else None
+                    league_tag.find("name").text if league_tag.find("name") else ""
                 ),
-                "url": league_tag.find("url").text if league_tag.find("url") else None,
+                "url": league_tag.find("url").text if league_tag.find("url") else "",
                 "num_teams": (
                     league_tag.find("num_teams").text
                     if league_tag.find("num_teams")
-                    else None
+                    else "0"
                 ),
                 "season": (
                     league_tag.find("season").text
                     if league_tag.find("season")
-                    else None
+                    else ""
                 ),
             }
 
@@ -175,18 +175,18 @@ class YahooFantasyAPI:
             if bye_weeks and bye_weeks.find("week"):
                 bye_week = bye_weeks.find("week").text
 
-            player_data = {
+            player_data: dict[str, Any] = {
                 "player_key": (
                     player_tag.find("player_key").text
                     if player_tag.find("player_key")
-                    else None
+                    else ""
                 ),
                 "player_id": (
                     player_tag.find("player_id").text
                     if player_tag.find("player_id")
-                    else None
+                    else ""
                 ),
-                "name": full_name,
+                "name": full_name or "",
                 "first_name": first_name,
                 "last_name": last_name,
                 "positions": positions,
